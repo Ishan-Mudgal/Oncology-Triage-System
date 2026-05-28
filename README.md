@@ -111,9 +111,13 @@ DermaSight-X decouples probabilistic machine learning perception from determinis
     *   *NLP Executor*: Extracts structured clinical symptom attributes $s = f_{LLM}(T)$ using schema validation.
 *   **Immutable Patient State Management**: Persists validated outputs in an append-only patient state structure $\mathcal{P} = \{s, \hat{y}, p_{max}, saliency, metadata\}$ ensuring traceability.
 *   **Deterministic Safety Controller**: Evaluates triage policies and enforces red-flag safety rules $\mathcal{R}$:
-$$\text{Emergency}(\mathcal{P}) \iff \bigvee_{r_i \in \mathcal{R}} r_i(\mathcal{P}) = 1$$
+
+    $$\text{Emergency}(\mathcal{P}) \iff \bigvee_{r_i \in \mathcal{R}} r_i(\mathcal{P}) = 1$$
+
 *   **Human-in-the-Loop (HITL) Enforcement**: Urgent/Emergency cases route to a clinician review interface. Decisions are released only upon clinician authorization $H(\mathcal{P})$:
-$$\text{Release}(\mathcal{P}) \iff H(\mathcal{P}) = 1$$
+
+    $$\text{Release}(\mathcal{P}) \iff H(\mathcal{P}) = 1$$
+
 *   **Audit & Traceability Layer**: Emits structured execution traces $\mathcal{L} = \bigcup_k \{ (\mathcal{P}_k, a_k, t_k) \}$ for post-hoc analysis.
 
 ---
@@ -153,13 +157,19 @@ InceptionV3 utilizes factorized multi-scale convolutional blocks with parallel f
 
 #### ADASYN & SMOTE Oversampling
 *   **ADASYN**: Estimates the learning difficulty of each minority sample by checking its local neighborhood composition. Minority samples surrounded by more majority class samples are assigned a higher number of synthetic samples:
-$$r_i = \frac{\Delta_i}{k}$$
-$$\hat{r}_i = \frac{r_i}{\sum r_j}$$
-$$g_i = \hat{r}_i \times G$$
-$$x_{new} = x_i + \lambda(x_{zi} - x_i), \quad \lambda \in (0, 1)$$
+
+    $$r_i = \frac{\Delta_i}{k}$$
+
+    $$\hat{r}_i = \frac{r_i}{\sum r_j}$$
+
+    $$g_i = \hat{r}_i \times G$$
+
+    $$x_{new} = x_i + \lambda(x_{zi} - x_i), \quad \lambda \in (0, 1)$$
+
     This forces the model to focus on learning hard-to-classify samples located near decision boundaries.
 *   **SMOTE**: Operates in feature space by generating new data points using linear interpolation between minority samples and their $k$-nearest neighbors:
-$$x_{new} = x_i + \lambda (x_{zi} - x_i)$$
+
+    $$x_{new} = x_i + \lambda (x_{zi} - x_i)$$
 
 #### Training Setup
 *   **Optimizer**: Adam with an initial learning rate of **0.001**.
